@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I LOVE YOU FARIHA</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Arial", sans-serif;
+    }
+
+    body {
+      overflow: hidden;
+      height: 100vh;
+      background: radial-gradient(circle at top, #3a001f 0%, #19000f 40%, #050005 100%);
+      position: relative;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .center-message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(28px, 7vw, 60px);
+      font-weight: 900;
+      color: #fff;
+      text-align: center;
+      z-index: 20;
+      letter-spacing: 2px;
+      text-shadow:
+        0 0 8px #ffffff,
+        0 0 18px #ff4da6,
+        0 0 35px #ff1a8c,
+        0 0 60px rgba(255, 20, 147, 0.8);
+      animation: pulse 2.2s ease-in-out infinite alternate;
+      padding: 14px 24px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 25px rgba(255, 20, 147, 0.18);
+    }
+
+    @keyframes pulse {
+      from { transform: translate(-50%, -50%) scale(1); }
+      to { transform: translate(-50%, -50%) scale(1.06); }
+    }
+
+    .falling-text {
+      position: absolute;
+      top: -100px;
+      font-weight: 800;
+      white-space: nowrap;
+      opacity: 0;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear forwards;
+      text-shadow:
+        0 0 8px rgba(255,255,255,0.8),
+        0 0 16px rgba(255,105,180,0.8),
+        0 0 28px rgba(255,20,147,0.65);
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.7);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      35% {
+        transform: translateY(35vh) translateX(15px) rotate(4deg) scale(1);
+        opacity: 1;
+      }
+      65% {
+        transform: translateY(70vh) translateX(-18px) rotate(-4deg) scale(1.05);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(120vh) translateX(10px) rotate(6deg) scale(0.85);
+        opacity: 0;
+      }
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      opacity: 0;
+      pointer-events: none;
+      user-select: none;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 0 8px rgba(255, 20, 147, 0.8));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+      }
+      15% { opacity: 1; }
+      50% {
+        transform: translateY(-50vh) translateX(20px) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) translateX(-25px) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: white;
+      box-shadow:
+        0 0 8px white,
+        0 0 16px #ffb6d9,
+        0 0 24px #ff69b4;
+      animation: twinkle 2.5s infinite ease-in-out;
+      opacity: 0.7;
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        transform: scale(0.6);
+        opacity: 0.2;
+      }
+      50% {
+        transform: scale(1.6);
+        opacity: 1;
+      }
+    }
+
+    .glow-ring {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 20, 147, 0.18), rgba(255, 20, 147, 0.03), transparent 70%);
+      z-index: 5;
+      animation: glowMove 3s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes glowMove {
+      from { transform: translate(-50%, -50%) scale(1); }
+      to { transform: translate(-50%, -50%) scale(1.12); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="container">
+    <div class="glow-ring"></div>
+    <div class="center-message">I LOVE YOU FARIHA 💖</div>
+  </div>
+
+  <script>
+    const container = document.getElementById("container");
+
+    const loveTexts = [
+      "I LOVE YOU FARIHA 💖",
+      "I LOVE YOU FARIHA ❤️",
+      "I LOVE YOU FARIHA 💕",
+      "I LOVE YOU FARIHA 💘",
+      "I LOVE YOU FARIHA 💗",
+      "I LOVE YOU FARIHA 💞",
+      "I LOVE YOU FARIHA 💓",
+      "I LOVE YOU FARIHA 💝"
+    ];
+
+    const textColors = [
+      "#ffffff",
+      "#ffd6e7",
+      "#ffb6d9",
+      "#ff8fc3",
+      "#ff69b4",
+      "#ffcce6"
+    ];
+
+    const hearts = ["❤", "💖", "💕", "💗", "💘", "💞"];
+
+    function createFallingText() {
+      const el = document.createElement("div");
+      el.className = "falling-text";
+      el.innerText = loveTexts[Math.floor(Math.random() * loveTexts.length)];
+      el.style.left = Math.random() * (window.innerWidth - 180) + "px";
+      el.style.fontSize = (16 + Math.random() * 22) + "px";
+      el.style.color = textColors[Math.floor(Math.random() * textColors.length)];
+      el.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+      container.appendChild(el);
+
+      setTimeout(() => {
+        el.remove();
+      }, 8500);
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = Math.random() * (window.innerWidth - 30) + "px";
+      heart.style.fontSize = (16 + Math.random() * 26) + "px";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+      container.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8500);
+    }
+
+    function createSparkle() {
+      const sparkle = document.createElement("div");
+      sparkle.className = "sparkle";
+      sparkle.style.left = Math.random() * window.innerWidth + "px";
+      sparkle.style.top = Math.random() * window.innerHeight + "px";
+      sparkle.style.animationDuration = (1.5 + Math.random() * 2) + "s";
+      sparkle.style.width = sparkle.style.height = (2 + Math.random() * 4) + "px";
+
+      container.appendChild(sparkle);
+
+      setTimeout(() => {
+        sparkle.remove();
+      }, 4000);
+    }
+
+    setInterval(createFallingText, 130);
+    setInterval(createHeart, 250);
+    setInterval(createSparkle, 120);
+
+    for (let i = 0; i < 40; i++) {
+      createSparkle();
+    }
+  </script>
+</body>
+</html>
